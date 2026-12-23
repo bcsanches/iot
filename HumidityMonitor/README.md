@@ -32,10 +32,12 @@ Check the pinout of your specific sensor before wiring.
 
 ## Setup
 
-1. Install Visual Studio Code and the PlatformIO IDE extension. The project targets an ESP32-S3 N16R8 module (16 MB flash, 8 MB octal PSRAM).
+1. Install Visual Studio Code and the PlatformIO IDE extension.
+   The project targets an ESP32-S3 N16R8 module with 16 MB flash and 8 MB octal PSRAM.
 2. Open the `HumidityMonitor` directory in Visual Studio Code.
 3. Copy `include/Secrets.h.example` to `include/Secrets.h`.
-4. Edit `Secrets.h` with the Wi-Fi credentials and MQTT broker settings. Use empty MQTT username and password strings if the broker does not require authentication.
+4. Edit `Secrets.h` with the Wi-Fi credentials and MQTT broker settings.
+   Use empty MQTT username and password strings if the broker does not require authentication.
 5. Build and upload the firmware using PlatformIO.
 6. Open the serial monitor at 115200 baud.
 
@@ -62,3 +64,16 @@ The status topic uses MQTT Last Will and Testament to publish `offline` if the c
 - The firmware only publishes sensor readings; it does not subscribe to commands.
 - Retained messages make the latest reading available to new subscribers.
 - PubSubClient publishes telemetry with QoS 0. The MQTT Last Will is configured with QoS 1.
+
+## Coding conventions
+
+- Use TAB characters for indentation.
+- Keep source lines at or below 120 columns.
+- Use PascalCase for types, functions, and methods.
+- Use camelCase for local variables and function parameters.
+- Use `m_` plus a Hungarian type prefix and PascalCase for private class members.
+- Place pointer and reference symbols next to the variable name.
+- Keep function names and opening parentheses on the same line when wrapping declarations or calls.
+- Put one argument or parameter on each continuation line, indented one additional TAB.
+- Keep the closing parenthesis aligned with the function name.
+- Arduino entry points `setup()` and `loop()` retain their framework-required names.

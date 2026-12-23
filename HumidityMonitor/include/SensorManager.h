@@ -1,8 +1,8 @@
 #pragma once
 
 #include <Arduino.h>
-#include <math.h>
 #include <DHT.h>
+#include <math.h>
 
 struct SensorReading
 {
@@ -15,9 +15,9 @@ class SensorManager
 {
 public:
 	SensorManager(uint8_t pin, uint8_t sensorType);
-	void begin();
-	SensorReading read();
+	void Begin();
+	SensorReading Read();
 
 private:
-	DHT dht_;
+	DHT m_oDht;
 };

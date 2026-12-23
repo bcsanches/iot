@@ -16,8 +16,8 @@ namespace Config
 
     // MQTT configuration
     constexpr char MQTT_CLIENT_ID[] = "humidity-monitor";
-    constexpr char MQTT_TOPIC_TEMPERATURE[] = "home/maquete/room/temperature";
-    constexpr char MQTT_TOPIC_HUMIDITY[] = "home/maquete/room/humidity";
-    constexpr char MQTT_TOPIC_STATUS[] = "home/maquete/room/status";
+    constexpr char MQTT_TOPIC_TEMPERATURE[] = "home/model-railroad/room/temperature";
+    constexpr char MQTT_TOPIC_HUMIDITY[] = "home/model-railroad/room/humidity";
+    constexpr char MQTT_TOPIC_STATUS[] = "home/model-railroad/room/status";
     constexpr uint16_t MQTT_PORT = 1883;
 }

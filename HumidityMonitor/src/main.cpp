@@ -14,7 +14,8 @@ namespace
         Config::MQTT_PORT,
         Secrets::MQTT_USERNAME,
         Secrets::MQTT_PASSWORD,
-        Config::MQTT_CLIENT_ID);
+        Config::MQTT_CLIENT_ID
+    );
 
     SensorReading latestReading;
     unsigned long lastSensorReadMs = 0;
@@ -29,9 +30,12 @@ namespace
             return;
         }
 
-        Serial.printf("Temperature: %.1f C | Humidity: %.1f %%\n",
-                      latestReading.temperatureCelsius,
-                      latestReading.humidityPercent);
+        Serial.printf(
+			"Temperature: %.1f C | Humidity: %.1f %%\n",
+            latestReading.temperatureCelsius,
+            latestReading.humidityPercent
+		);
+		
     }
 
     void publishReading()
@@ -43,15 +47,23 @@ namespace
 
         char temperaturePayload[16];
         char humidityPayload[16];
-        snprintf(temperaturePayload, sizeof(temperaturePayload), "%.1f",
-                 latestReading.temperatureCelsius);
-        snprintf(humidityPayload, sizeof(humidityPayload), "%.1f",
-                 latestReading.humidityPercent);
 
-        const bool temperaturePublished = networkManager.publish(
-            Config::MQTT_TOPIC_TEMPERATURE, temperaturePayload);
-        const bool humidityPublished = networkManager.publish(
-            Config::MQTT_TOPIC_HUMIDITY, humidityPayload);
+        snprintf(
+			temperaturePayload, 
+			sizeof(temperaturePayload), 
+			"%.1f",
+			latestReading.temperatureCelsius
+		);
+
+        snprintf(
+			humidityPayload, 
+			sizeof(humidityPayload), 
+			"%.1f",
+			latestReading.humidityPercent
+		);
+
+        const bool temperaturePublished = networkManager.publish(Config::MQTT_TOPIC_TEMPERATURE, temperaturePayload);
+        const bool humidityPublished = networkManager.publish(Config::MQTT_TOPIC_HUMIDITY, humidityPayload);
 
         if (temperaturePublished && humidityPublished)
         {

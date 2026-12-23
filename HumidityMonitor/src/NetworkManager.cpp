@@ -15,14 +15,14 @@ NetworkManager::NetworkManager(
 	, m_pszMqttUsername(mqttUsername)
 	, m_pszMqttPassword(mqttPassword)
 	, m_pszClientId(clientId)
-	, m_oMqttClient(m_oWifiClient)
+	, m_clMqttClient(m_clWifiClient)
 {
 }
 
 void NetworkManager::Begin()
 {
 	WiFi.mode(WIFI_STA);
-	m_oMqttClient.setServer(m_pszMqttHost, m_nMqttPort);
+	m_clMqttClient.setServer(m_pszMqttHost, m_nMqttPort);
 	ConnectWiFi();
 }
 
@@ -39,7 +39,7 @@ void NetworkManager::Loop()
 		return;
 	}
 
-	if (!m_oMqttClient.connected())
+	if (!m_clMqttClient.connected())
 	{
 		if (now - m_ulLastMqttAttemptMs >= Config::MQTT_RETRY_INTERVAL_MS)
 		{
@@ -48,17 +48,17 @@ void NetworkManager::Loop()
 		return;
 	}
 
-	m_oMqttClient.loop();
+	m_clMqttClient.loop();
 }
 
 bool NetworkManager::IsConnected()
 {
-	return WiFi.status() == WL_CONNECTED && m_oMqttClient.connected();
+	return WiFi.status() == WL_CONNECTED && m_clMqttClient.connected();
 }
 
 bool NetworkManager::Publish(const char *topic, const char *payload, bool retained)
 {
-	return m_oMqttClient.connected() && m_oMqttClient.publish(topic, payload, retained);
+	return m_clMqttClient.connected() && m_clMqttClient.publish(topic, payload, retained);
 }
 
 void NetworkManager::ConnectWiFi()
@@ -80,7 +80,7 @@ void NetworkManager::ConnectMqtt()
 	bool connected = false;
 	if (m_pszMqttUsername != nullptr && m_pszMqttUsername[0] != '\0')
 	{
-		connected = m_oMqttClient.connect(
+		connected = m_clMqttClient.connect(
 			m_pszClientId,
 			m_pszMqttUsername,
 			m_pszMqttPassword,
@@ -92,7 +92,7 @@ void NetworkManager::ConnectMqtt()
 	}
 	else
 	{
-		connected = m_oMqttClient.connect(
+		connected = m_clMqttClient.connect(
 			m_pszClientId,
 			Config::MQTT_TOPIC_STATUS,
 			1,
@@ -104,13 +104,13 @@ void NetworkManager::ConnectMqtt()
 	if (connected)
 	{
 		Serial.println("MQTT connection established.");
-		m_oMqttClient.publish(Config::MQTT_TOPIC_STATUS, "online", true);
+		m_clMqttClient.publish(Config::MQTT_TOPIC_STATUS, "online", true);
 	}
 	else
 	{
 		Serial.printf(
 			"MQTT connection failed. State: %d\n",
-			m_oMqttClient.state()
+			m_clMqttClient.state()
 		);
 	}
 }

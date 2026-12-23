@@ -9,6 +9,9 @@ Domoticz, and ESP32 setup. It contains configuration and placeholder credentials
 - Sensor: ASAIR AM2302 / DHT22, four-pin version.
 - MQTT broker: Mosquitto running on the Orange Pi.
 - Current Orange Pi address: `192.168.0.28`.
+- The guide assumes the Orange Pi operating system and Domoticz application are already installed.
+- Domoticz database backup, restoration, and first-time application installation are outside
+  this device-integration guide and should be documented separately.
 - Domoticz receives sensor updates through its MQTT Client Gateway.
 - The ESP32 publishes generic MQTT topics and Domoticz JSON directly.
 - No Python bridge or additional bridge service is required.
@@ -97,6 +100,8 @@ sudo ss -lntp | grep 1883
 ```
 
 The broker must listen on port `1883` on an interface reachable by the ESP32.
+Port 1883 is plain MQTT without TLS in this setup; keep it on the trusted LAN and do not
+forward it directly to the public Internet.
 
 Useful diagnostics:
 

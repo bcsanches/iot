@@ -2,7 +2,7 @@
 
 ESP32 firmware for monitoring room temperature and relative humidity with an ASAIR AM2302 (DHT22) sensor.
 
-The device publishes readings to an MQTT broker. Domoticz consumes the MQTT data independently.
+The device publishes generic sensor topics and a Domoticz-compatible JSON message directly to MQTT.
 
 ## Hardware
 
@@ -48,8 +48,19 @@ Check the pinout of your specific sensor before wiring.
 | `home/model-railroad/room/temperature` | Temperature in Celsius, e.g. `24.5` | Yes |
 | `home/model-railroad/room/humidity` | Relative humidity percentage, e.g. `58.4` | Yes |
 | `home/model-railroad/room/status` | `online` / `offline` | Yes |
+| `domoticz/in` | Domoticz `udevice` JSON for the combined sensor | No |
 
-The status topic uses MQTT Last Will and Testament to publish `offline` if the client disconnects unexpectedly.
+The Domoticz message uses the `TEMP;HUM;HUM_STAT` string format and is published without retain.
+
+## Domoticz configuration
+
+- The Domoticz device IDX is configured by `DOMOTICZ_DEVICE_IDX` in `include/Config.h`.
+- The current IDX is `1`.
+- The broker ACL must allow the `humidity-monitor` user to write to `domoticz/in`.
+- The Domoticz MQTT gateway must subscribe to `domoticz/in` using its own read-only MQTT account.
+- Humidity status values are 0=Normal, 1=Comfortable, 2=Dry, and 3=Wet.
+- Default classification limits: below 40% is Dry, up to 60% is Comfortable, above 70% is Wet, otherwise Normal.
+- Classification limits can be adjusted in `include/Config.h`.
 
 ## Timing
 
@@ -61,8 +72,8 @@ The status topic uses MQTT Last Will and Testament to publish `offline` if the c
 ## Notes
 
 - MQTT credentials are kept in the ignored local file `include/Secrets.h`.
-- The firmware only publishes sensor readings; it does not subscribe to commands.
-- Retained messages make the latest reading available to new subscribers.
+- The firmware publishes sensor readings and a Domoticz update; it does not subscribe to commands.
+- Retained messages make the latest generic readings available to new subscribers.
 - PubSubClient publishes telemetry with QoS 0. The MQTT Last Will is configured with QoS 1.
 
 ## Coding conventions
@@ -78,4 +89,5 @@ The status topic uses MQTT Last Will and Testament to publish `offline` if the c
 - Keep function names and opening parentheses on the same line when wrapping declarations or calls.
 - Put one argument or parameter on each continuation line, indented one additional TAB.
 - Keep the closing parenthesis aligned with the function name.
+- Indent access specifiers one TAB inside the class and class members one additional TAB.
 - Arduino entry points `setup()` and `loop()` retain their framework-required names.

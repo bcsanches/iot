@@ -4,6 +4,8 @@ ESP32 firmware for monitoring room temperature and relative humidity with an ASA
 
 The device publishes generic sensor topics and a Domoticz-compatible JSON message directly to MQTT.
 
+See [Deployment and Recovery](DEPLOYMENT.md) for complete instructions to rebuild the Orange Pi, Mosquitto, Domoticz, and ESP32 setup.
+
 ## Hardware
 
 - ESP32-S3 development board with 16 MB flash and 8 MB octal PSRAM (N16R8)

@@ -30,8 +30,8 @@ class NetworkManager
 		const char *m_pszMqttPassword;
 		const char *m_pszClientId;
 
-		WiFiClient m_oWifiClient;
-		PubSubClient m_oMqttClient;
+		WiFiClient m_clWifiClient;
+		PubSubClient m_clMqttClient;
 		unsigned long m_ulLastWiFiAttemptMs = 0;
 		unsigned long m_ulLastMqttAttemptMs = 0;
 };

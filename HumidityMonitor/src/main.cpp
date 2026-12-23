@@ -84,7 +84,7 @@ namespace
 void setup()
 {
 	Serial.begin(115200);
-	delay(100);
+	delay(1500);
 
 	Serial.println();
 	Serial.println("HumidityMonitor starting...");

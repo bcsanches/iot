@@ -1,21 +1,21 @@
 #include "SensorManager.h"
 
 SensorManager::SensorManager(uint8_t pin, uint8_t sensorType)
-    : dht_(pin, sensorType)
+	: m_oDht(pin, sensorType)
 {
 }
 
-void SensorManager::begin()
+void SensorManager::Begin()
 {
-    dht_.begin();
+	m_oDht.begin();
 }
 
-SensorReading SensorManager::read()
+SensorReading SensorManager::Read()
 {
-    SensorReading reading;
-    reading.temperatureCelsius = dht_.readTemperature();
-    reading.humidityPercent = dht_.readHumidity();
-    reading.isValid = !isnan(reading.temperatureCelsius)
-                   && !isnan(reading.humidityPercent);
-    return reading;
+	SensorReading reading;
+	reading.temperatureCelsius = m_oDht.readTemperature();
+	reading.humidityPercent = m_oDht.readHumidity();
+	reading.isValid = !isnan(reading.temperatureCelsius)
+			&& !isnan(reading.humidityPercent);
+	return reading;
 }

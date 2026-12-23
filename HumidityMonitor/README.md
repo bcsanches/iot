@@ -1,10 +1,13 @@
 # HumidityMonitor
 
-ESP32 firmware for monitoring room temperature and relative humidity with an ASAIR AM2302 (DHT22) sensor.
+ESP32 firmware for monitoring room temperature and relative humidity with an ASAIR AM2302
+(DHT22) sensor.
 
-The device publishes generic sensor topics and a Domoticz-compatible JSON message directly to MQTT.
+The device publishes generic sensor topics and a Domoticz-compatible JSON message directly
+to MQTT.
 
-See [Deployment and Recovery](DEPLOYMENT.md) for complete instructions to rebuild the Orange Pi, Mosquitto, Domoticz, and ESP32 setup.
+See [Deployment and Recovery](DEPLOYMENT.md) for complete instructions to rebuild the Orange
+Pi, Mosquitto, Domoticz integration, and ESP32 setup.
 
 ## Hardware
 
@@ -35,11 +38,9 @@ Check the pinout of your specific sensor before wiring.
 ## Setup
 
 1. Install Visual Studio Code and the PlatformIO IDE extension.
-   The project targets an ESP32-S3 N16R8 module with 16 MB flash and 8 MB octal PSRAM.
 2. Open the `HumidityMonitor` directory in Visual Studio Code.
 3. Copy `include/Secrets.h.example` to `include/Secrets.h`.
-4. Edit `Secrets.h` with the Wi-Fi credentials and MQTT broker settings.
-   Use empty MQTT username and password strings if the broker does not require authentication.
+4. Edit `Secrets.h` with Wi-Fi and MQTT credentials.
 5. Build and upload the firmware using PlatformIO.
 6. Open the serial monitor at 115200 baud.
 
@@ -47,8 +48,8 @@ Check the pinout of your specific sensor before wiring.
 
 | Topic | Payload | Retained |
 | --- | --- | --- |
-| `home/model-railroad/room/temperature` | Temperature in Celsius, e.g. `24.5` | Yes |
-| `home/model-railroad/room/humidity` | Relative humidity percentage, e.g. `58.4` | Yes |
+| `home/model-railroad/room/temperature` | Temperature in Celsius | Yes |
+| `home/model-railroad/room/humidity` | Relative humidity percentage | Yes |
 | `home/model-railroad/room/status` | `online` / `offline` | Yes |
 | `domoticz/in` | Domoticz `udevice` JSON for the combined sensor | No |
 
@@ -58,11 +59,12 @@ The Domoticz message uses the `TEMP;HUM;HUM_STAT` string format and is published
 
 - The Domoticz device IDX is configured by `DOMOTICZ_DEVICE_IDX` in `include/Config.h`.
 - The current IDX is `1`.
-- The broker ACL must allow the `humidity-monitor` user to write to `domoticz/in`.
-- The Domoticz MQTT gateway must subscribe to `domoticz/in` using its own read-only MQTT account.
+- The broker ACL must allow `humidity-monitor` to write to `domoticz/in`.
+- The Domoticz MQTT gateway reads `domoticz/in` using its own MQTT account.
 - Humidity status values are 0=Normal, 1=Comfortable, 2=Dry, and 3=Wet.
-- Default classification limits: below 40% is Dry, up to 60% is Comfortable, above 70% is Wet, otherwise Normal.
-- Classification limits can be adjusted in `include/Config.h`.
+- Default thresholds: below 40% is Dry, up to 60% is Comfortable, above 70% is Wet;
+  the remaining range is Normal.
+- Classification thresholds can be adjusted in `include/Config.h`.
 
 ## Timing
 

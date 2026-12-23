@@ -43,9 +43,9 @@ Check the pinout of your specific sensor before wiring.
 
 | Topic | Payload | Retained |
 | --- | --- | --- |
-| `home/maquete/room/temperature` | Temperature in Celsius, e.g. `24.5` | Yes |
-| `home/maquete/room/humidity` | Relative humidity percentage, e.g. `58.4` | Yes |
-| `home/maquete/room/status` | `online` / `offline` | Yes |
+| `home/model-railroad/room/temperature` | Temperature in Celsius, e.g. `24.5` | Yes |
+| `home/model-railroad/room/humidity` | Relative humidity percentage, e.g. `58.4` | Yes |
+| `home/model-railroad/room/status` | `online` / `offline` | Yes |
 
 The status topic uses MQTT Last Will and Testament to publish `offline` if the client disconnects unexpectedly.
 

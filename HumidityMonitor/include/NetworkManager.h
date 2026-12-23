@@ -15,7 +15,7 @@ public:
 
     void begin();
     void loop();
-    bool isConnected() const;
+    bool isConnected();
     bool publish(const char* topic, const char* payload, bool retained = true);
 
 private:

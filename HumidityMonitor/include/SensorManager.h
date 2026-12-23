@@ -6,18 +6,18 @@
 
 struct SensorReading
 {
-    float temperatureCelsius = NAN;
-    float humidityPercent = NAN;
-    bool isValid = false;
+	float temperatureCelsius = NAN;
+	float humidityPercent = NAN;
+	bool isValid = false;
 };
 
 class SensorManager
 {
 public:
-    SensorManager(uint8_t pin, uint8_t sensorType);
-    void begin();
-    SensorReading read();
+	SensorManager(uint8_t pin, uint8_t sensorType);
+	void begin();
+	SensorReading read();
 
 private:
-    DHT dht_;
+	DHT dht_;
 };

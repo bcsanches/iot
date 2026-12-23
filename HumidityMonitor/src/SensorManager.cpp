@@ -13,9 +13,10 @@ void SensorManager::Begin()
 SensorReading SensorManager::Read()
 {
 	SensorReading reading;
+
 	reading.temperatureCelsius = m_clDht.readTemperature();
 	reading.humidityPercent = m_clDht.readHumidity();
-	reading.isValid = !isnan(reading.temperatureCelsius)
-			&& !isnan(reading.humidityPercent);
+	reading.isValid = !isnan(reading.temperatureCelsius) && !isnan(reading.humidityPercent);
+
 	return reading;
 }

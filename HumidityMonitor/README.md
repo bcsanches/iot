@@ -72,6 +72,8 @@ The status topic uses MQTT Last Will and Testament to publish `offline` if the c
 - Use PascalCase for types, functions, and methods.
 - Use camelCase for local variables and function parameters.
 - Use `m_` plus a Hungarian type prefix and PascalCase for private class members.
+- Use `m_cl` for class-type object members and `m_pcl` for pointers to class objects.
+- Use `m_f` for boolean flag members.
 - Place pointer and reference symbols next to the variable name.
 - Keep function names and opening parentheses on the same line when wrapping declarations or calls.
 - Put one argument or parameter on each continuation line, indented one additional TAB.

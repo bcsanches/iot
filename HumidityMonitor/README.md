@@ -28,14 +28,14 @@ Check the pinout of your specific sensor before wiring.
 - C++ with the Arduino framework for ESP32
 - PlatformIO
 - Adafruit DHT sensor library
-- PubSubClient
+- PubSubClient (sensor telemetry is published with QoS 0)
 
 ## Setup
 
 1. Install Visual Studio Code and the PlatformIO IDE extension.
 2. Open the `HumidityMonitor` directory in Visual Studio Code.
 3. Copy `include/Secrets.h.example` to `include/Secrets.h`.
-4. Edit `Secrets.h` with the Wi-Fi credentials and MQTT broker settings.
+4. Edit `Secrets.h` with the Wi-Fi credentials and MQTT broker settings. Use empty MQTT username and password strings if the broker does not require authentication.
 5. Build and upload the firmware using PlatformIO.
 6. Open the serial monitor at 115200 baud.
 
@@ -61,3 +61,4 @@ The status topic uses MQTT Last Will and Testament to publish `offline` if the c
 - MQTT credentials are kept in the ignored local file `include/Secrets.h`.
 - The firmware only publishes sensor readings; it does not subscribe to commands.
 - Retained messages make the latest reading available to new subscribers.
+- PubSubClient publishes telemetry with QoS 0. The MQTT Last Will is configured with QoS 1.

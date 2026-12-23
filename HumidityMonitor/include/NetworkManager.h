@@ -6,32 +6,32 @@
 
 class NetworkManager
 {
-public:
-	NetworkManager(
-		const char *mqttHost,
-		uint16_t mqttPort,
-		const char *mqttUsername,
-		const char *mqttPassword,
-		const char *clientId
-	);
+	public:
+		NetworkManager(
+			const char *mqttHost,
+			uint16_t mqttPort,
+			const char *mqttUsername,
+			const char *mqttPassword,
+			const char *clientId
+		);
 
-	void Begin();
-	void Loop();
-	bool IsConnected();
-	bool Publish(const char *topic, const char *payload, bool retained = true);
+		void Begin();
+		void Loop();
+		bool IsConnected();
+		bool Publish(const char *topic, const char *payload, bool retained = true);
 
-private:
-	void ConnectWiFi();
-	void ConnectMqtt();
+	private:
+		void ConnectWiFi();
+		void ConnectMqtt();
 
-	const char *m_pszMqttHost;
-	uint16_t m_nMqttPort;
-	const char *m_pszMqttUsername;
-	const char *m_pszMqttPassword;
-	const char *m_pszClientId;
+		const char *m_pszMqttHost;
+		uint16_t m_nMqttPort;
+		const char *m_pszMqttUsername;
+		const char *m_pszMqttPassword;
+		const char *m_pszClientId;
 
-	WiFiClient m_oWifiClient;
-	PubSubClient m_oMqttClient;
-	unsigned long m_ulLastWiFiAttemptMs = 0;
-	unsigned long m_ulLastMqttAttemptMs = 0;
+		WiFiClient m_oWifiClient;
+		PubSubClient m_oMqttClient;
+		unsigned long m_ulLastWiFiAttemptMs = 0;
+		unsigned long m_ulLastMqttAttemptMs = 0;
 };

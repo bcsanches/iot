@@ -1,0 +1,9 @@
+# Local credentials
+/include/Secrets.h
+
+# PlatformIO
+.pio/
+.piolibdeps/
+
+# Build artifacts
+build/

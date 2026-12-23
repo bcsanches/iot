@@ -3,93 +3,114 @@
 #include "Config.h"
 #include "Secrets.h"
 
-NetworkManager::NetworkManager(const char* mqttHost,
-                               uint16_t mqttPort,
-                               const char* mqttUsername,
-                               const char* mqttPassword,
-                               const char* clientId)
-    : mqttHost_(mqttHost),
-      mqttPort_(mqttPort),
-      mqttUsername_(mqttUsername),
-      mqttPassword_(mqttPassword),
-      clientId_(clientId),
-      mqttClient_(wifiClient_)
+NetworkManager::NetworkManager(
+	const char *mqttHost,
+	uint16_t mqttPort,
+	const char *mqttUsername,
+	const char *mqttPassword,
+	const char *clientId
+)
+	: m_pszMqttHost(mqttHost)
+	, m_nMqttPort(mqttPort)
+	, m_pszMqttUsername(mqttUsername)
+	, m_pszMqttPassword(mqttPassword)
+	, m_pszClientId(clientId)
+	, m_oMqttClient(m_oWifiClient)
 {
 }
 
-void NetworkManager::begin()
+void NetworkManager::Begin()
 {
-    WiFi.mode(WIFI_STA);
-    mqttClient_.setServer(mqttHost_, mqttPort_);
-    connectWiFi();
+	WiFi.mode(WIFI_STA);
+	m_oMqttClient.setServer(m_pszMqttHost, m_nMqttPort);
+	ConnectWiFi();
 }
 
-void NetworkManager::loop()
+void NetworkManager::Loop()
 {
-    const unsigned long now = millis();
+	const unsigned long now = millis();
 
-    if (WiFi.status() != WL_CONNECTED)
-    {
-        if (now - lastWiFiAttemptMs_ >= Config::WIFI_RETRY_INTERVAL_MS)
-        {
-            connectWiFi();
-        }
-        return;
-    }
+	if (WiFi.status() != WL_CONNECTED)
+	{
+		if (now - m_ulLastWiFiAttemptMs >= Config::WIFI_RETRY_INTERVAL_MS)
+		{
+			ConnectWiFi();
+		}
+		return;
+	}
 
-    if (!mqttClient_.connected())
-    {
-        if (now - lastMqttAttemptMs_ >= Config::MQTT_RETRY_INTERVAL_MS)
-        {
-            connectMqtt();
-        }
-        return;
-    }
+	if (!m_oMqttClient.connected())
+	{
+		if (now - m_ulLastMqttAttemptMs >= Config::MQTT_RETRY_INTERVAL_MS)
+		{
+			ConnectMqtt();
+		}
+		return;
+	}
 
-    mqttClient_.loop();
+	m_oMqttClient.loop();
 }
 
-bool NetworkManager::isConnected()
+bool NetworkManager::IsConnected()
 {
-    return WiFi.status() == WL_CONNECTED && mqttClient_.connected();
+	return WiFi.status() == WL_CONNECTED && m_oMqttClient.connected();
 }
 
-bool NetworkManager::publish(const char* topic, const char* payload, bool retained)
+bool NetworkManager::Publish(const char *topic, const char *payload, bool retained)
 {
-    return mqttClient_.connected() && mqttClient_.publish(topic, payload, retained);
+	return m_oMqttClient.connected() && m_oMqttClient.publish(topic, payload, retained);
 }
 
-void NetworkManager::connectWiFi()
+void NetworkManager::ConnectWiFi()
 {
-    lastWiFiAttemptMs_ = millis();
-    Serial.printf("Connecting to Wi-Fi network: %s\n", Secrets::WIFI_SSID);
-    WiFi.begin(Secrets::WIFI_SSID, Secrets::WIFI_PASSWORD);
+	m_ulLastWiFiAttemptMs = millis();
+	Serial.printf("Connecting to Wi-Fi network: %s\n", Secrets::WIFI_SSID);
+	WiFi.begin(Secrets::WIFI_SSID, Secrets::WIFI_PASSWORD);
 }
 
-void NetworkManager::connectMqtt()
+void NetworkManager::ConnectMqtt()
 {
-    lastMqttAttemptMs_ = millis();
-    Serial.printf("Connecting to MQTT broker %s:%u...\n", mqttHost_, mqttPort_);
+	m_ulLastMqttAttemptMs = millis();
+	Serial.printf(
+		"Connecting to MQTT broker %s:%u...\n",
+		m_pszMqttHost,
+		m_nMqttPort
+	);
 
-    bool connected = false;
-    if (mqttUsername_ != nullptr && mqttUsername_[0] != '\0')
-    {
-        connected = mqttClient_.connect(clientId_, mqttUsername_, mqttPassword_,
-                                         Config::MQTT_TOPIC_STATUS, 1, true, "offline");
-    }
-    else
-    {
-        connected = mqttClient_.connect(clientId_,
-                                         Config::MQTT_TOPIC_STATUS, 1, true, "offline");
-    }
+	bool connected = false;
+	if (m_pszMqttUsername != nullptr && m_pszMqttUsername[0] != '\0')
+	{
+		connected = m_oMqttClient.connect(
+			m_pszClientId,
+			m_pszMqttUsername,
+			m_pszMqttPassword,
+			Config::MQTT_TOPIC_STATUS,
+			1,
+			true,
+			"offline"
+		);
+	}
+	else
+	{
+		connected = m_oMqttClient.connect(
+			m_pszClientId,
+			Config::MQTT_TOPIC_STATUS,
+			1,
+			true,
+			"offline"
+		);
+	}
 
-    if (connected)
-    {
-        Serial.println("MQTT connection established.");
-        mqttClient_.publish(Config::MQTT_TOPIC_STATUS, "online", true);
-    }
-    else
-    {
-        Serial.printf("MQTT connection failed. State: %d\n", mqttClient_.state());
-    }
+	if (connected)
+	{
+		Serial.println("MQTT connection established.");
+		m_oMqttClient.publish(Config::MQTT_TOPIC_STATUS, "online", true);
+	}
+	else
+	{
+		Serial.printf(
+			"MQTT connection failed. State: %d\n",
+			m_oMqttClient.state()
+		);
+	}
 }

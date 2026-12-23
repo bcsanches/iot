@@ -6,7 +6,7 @@ The device publishes readings to an MQTT broker. Domoticz consumes the MQTT data
 
 ## Hardware
 
-- ESP32 development board
+- ESP32-S3 development board with 16 MB flash and 8 MB octal PSRAM (N16R8)
 - ASAIR AM2302 / DHT22, four-pin sensor
 - 4.7 kOhm to 10 kOhm pull-up resistor between DATA and 3.3 V
 
@@ -25,14 +25,14 @@ Check the pinout of your specific sensor before wiring.
 
 ## Software
 
-- C++ with the Arduino framework for ESP32
+- C++17 with the Arduino framework for ESP32-S3
 - PlatformIO
 - Adafruit DHT sensor library
 - PubSubClient (sensor telemetry is published with QoS 0)
 
 ## Setup
 
-1. Install Visual Studio Code and the PlatformIO IDE extension.
+1. Install Visual Studio Code and the PlatformIO IDE extension. The project targets an ESP32-S3 N16R8 module (16 MB flash, 8 MB octal PSRAM).
 2. Open the `HumidityMonitor` directory in Visual Studio Code.
 3. Copy `include/Secrets.h.example` to `include/Secrets.h`.
 4. Edit `Secrets.h` with the Wi-Fi credentials and MQTT broker settings. Use empty MQTT username and password strings if the broker does not require authentication.

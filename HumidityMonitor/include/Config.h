@@ -19,5 +19,12 @@ namespace Config
 	constexpr char MQTT_TOPIC_TEMPERATURE[] = "home/model-railroad/room/temperature";
 	constexpr char MQTT_TOPIC_HUMIDITY[] = "home/model-railroad/room/humidity";
 	constexpr char MQTT_TOPIC_STATUS[] = "home/model-railroad/room/status";
+	constexpr char MQTT_TOPIC_DOMOTICZ_IN[] = "domoticz/in";
 	constexpr uint16_t MQTT_PORT = 1883;
+
+	// Domoticz configuration
+	constexpr uint32_t DOMOTICZ_DEVICE_IDX = 1;
+	constexpr float DOMOTICZ_HUMIDITY_DRY_LIMIT = 40.0f;
+	constexpr float DOMOTICZ_HUMIDITY_COMFORTABLE_LIMIT = 60.0f;
+	constexpr float DOMOTICZ_HUMIDITY_WET_LIMIT = 70.0f;
 }

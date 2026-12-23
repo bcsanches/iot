@@ -1,2 +1,2 @@
 # iot
-My iot stuff
+My iot stuff (and my first vibe coded project)

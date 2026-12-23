@@ -37,6 +37,26 @@ namespace
 		);
 	}
 
+	uint8_t GetHumidityStatus(float humidityPercent)
+	{
+		if (humidityPercent < Config::DOMOTICZ_HUMIDITY_DRY_LIMIT)
+		{
+			return 2; // Dry
+		}
+
+		if (humidityPercent <= Config::DOMOTICZ_HUMIDITY_COMFORTABLE_LIMIT)
+		{
+			return 1; // Comfortable
+		}
+
+		if (humidityPercent > Config::DOMOTICZ_HUMIDITY_WET_LIMIT)
+		{
+			return 3; // Wet
+		}
+
+		return 0; // Normal
+	}
+
 	void PublishReading()
 	{
 		if (!latestReading.isValid || !networkManager.IsConnected())
@@ -77,6 +97,36 @@ namespace
 		else
 		{
 			Serial.println("Failed to publish sensor data to MQTT.");
+		}
+
+		const uint8_t humidityStatus = GetHumidityStatus(
+			latestReading.humidityPercent
+		);
+		char domoticzPayload[128];
+
+		snprintf(
+			domoticzPayload,
+			sizeof(domoticzPayload),
+			"{\"command\":\"udevice\",\"idx\":%lu,\"nvalue\":0,\"svalue\":\"%.1f;%.0f;%u\"}",
+			static_cast<unsigned long>(Config::DOMOTICZ_DEVICE_IDX),
+			latestReading.temperatureCelsius,
+			latestReading.humidityPercent,
+			static_cast<unsigned int>(humidityStatus)
+		);
+
+		const bool domoticzPublished = networkManager.Publish(
+			Config::MQTT_TOPIC_DOMOTICZ_IN,
+			domoticzPayload,
+			false
+		);
+
+		if (domoticzPublished)
+		{
+			Serial.println("Sensor data published to Domoticz.");
+		}
+		else
+		{
+			Serial.println("Failed to publish sensor data to Domoticz.");
 		}
 	}
 }

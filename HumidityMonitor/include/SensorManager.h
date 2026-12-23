@@ -19,5 +19,5 @@ class SensorManager
 		SensorReading Read();
 
 	private:
-		DHT m_oDht;
+		DHT m_clDht;
 };

@@ -49,7 +49,7 @@ void NetworkManager::loop()
     mqttClient_.loop();
 }
 
-bool NetworkManager::isConnected() const
+bool NetworkManager::isConnected()
 {
     return WiFi.status() == WL_CONNECTED && mqttClient_.connected();
 }

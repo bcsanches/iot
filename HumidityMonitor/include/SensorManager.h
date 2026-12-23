@@ -13,11 +13,11 @@ struct SensorReading
 
 class SensorManager
 {
-public:
-	SensorManager(uint8_t pin, uint8_t sensorType);
-	void Begin();
-	SensorReading Read();
+	public:
+		SensorManager(uint8_t pin, uint8_t sensorType);
+		void Begin();
+		SensorReading Read();
 
-private:
-	DHT m_oDht;
+	private:
+		DHT m_oDht;
 };
